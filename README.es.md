@@ -34,7 +34,6 @@ Descarga el APK firmado desde la [última release](https://github.com/dskmusic/r
 <img src="github-screenshots/shot-home.png" width="220" alt="Inicio">
 <img src="github-screenshots/shot-prepare.png" width="220" alt="Preparación">
 <img src="github-screenshots/shot-gameplay.png" width="220" alt="Partida">
-<img src="github-screenshots/shot-results.png" width="220" alt="Resultados">
 </p>
 
 ## Personalización

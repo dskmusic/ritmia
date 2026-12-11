@@ -34,7 +34,6 @@ Grab the signed APK from the [latest release](https://github.com/dskmusic/ritmia
 <img src="github-screenshots/shot-home.png" width="220" alt="Home">
 <img src="github-screenshots/shot-prepare.png" width="220" alt="Prepare">
 <img src="github-screenshots/shot-gameplay.png" width="220" alt="Gameplay">
-<img src="github-screenshots/shot-results.png" width="220" alt="Results">
 </p>
 
 ## Customization
