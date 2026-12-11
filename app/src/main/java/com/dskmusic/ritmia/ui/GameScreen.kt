@@ -1089,10 +1089,12 @@ fun GameScreen(
                             lineTo(gx - r * 0.42f, gy - r * 0.10f * squash)
                             close()
                         }
-                        drawCircle(Color.White.copy(alpha = 0.14f), r * 1.6f, Offset(gx, gy))
-                        drawPath(ship, Color.White.copy(alpha = 0.30f))
-                        drawPath(ship, Color.White.copy(alpha = 0.75f), style = Stroke(2.5f))
-                        drawLine(Color.White.copy(alpha = 0.5f), Offset(gx, gy + r * 0.62f * squash), Offset(gx, gy + r * 1.5f * squash), r * 0.18f, StrokeCap.Round)
+                        // Silueta fina y sutil: casi solo el contorno, sin círculo alrededor.
+                        drawPath(ship, Color.White.copy(alpha = 0.10f))
+                        drawPath(ship, Color.White.copy(alpha = 0.55f), style = Stroke(2f))
+                        drawLine(Color.White.copy(alpha = 0.45f), Offset(gx, gy - r * 1.35f * squash), Offset(gx, gy + r * 0.62f * squash), 1.5f, StrokeCap.Round)
+                        drawCircle(Color.White.copy(alpha = 0.6f), r * 0.16f, Offset(gx, gy - r * 0.35f * squash), style = Stroke(1.8f))
+                        drawLine(Color.White.copy(alpha = 0.35f), Offset(gx, gy + r * 0.62f * squash), Offset(gx, gy + r * 1.35f * squash), r * 0.10f, StrokeCap.Round)
                     }
                 }
                 if (portalScale > 0.001f) {
