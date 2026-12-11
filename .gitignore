@@ -109,3 +109,8 @@ desktop.ini
 hs_err_pid*
 replay_pid*
 compilar_*.bat
+
+# --- Fuera del repo: capturas de trabajo y notas de assets (solo en local) ----------
+capturas/
+/app/src/main/assets/default_songs/README.txt
+/app/src/main/assets/sfx/README.txt
