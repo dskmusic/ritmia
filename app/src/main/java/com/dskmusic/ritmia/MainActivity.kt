@@ -91,7 +91,7 @@ sealed interface Screen {
 }
 
 class MainActivity : ComponentActivity() {
-    private val incomingAudio = mutableStateOf<Uri?>(null)
+    private val incomingAudio = mutableStateOf<List<Uri>>(emptyList())
     private val incomingBackup = mutableStateOf<Uri?>(null)
 
     /** Aplica el idioma elegido en Ajustes (automático = el del sistema). */
@@ -131,23 +131,27 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        audioFrom(intent)?.let { incomingAudio.value = it }
+        audioFrom(intent).takeIf { it.isNotEmpty() }?.let { incomingAudio.value = it }
         backupFrom(intent)?.let { incomingBackup.value = it }
     }
 
-    /** Canción recibida por "Compartir → Ritmia" (SEND) o "Abrir con" (VIEW). */
+    /** Canciones recibidas por "Compartir → Ritmia" (SEND o SEND_MULTIPLE) o "Abrir con" (VIEW). */
     @Suppress("DEPRECATION")
-    private fun audioFrom(intent: Intent?): Uri? {
-        val i = intent ?: return null
-        val uri = when (i.action) {
+    private fun audioFrom(intent: Intent?): List<Uri> {
+        val i = intent ?: return emptyList()
+        val uris: List<Uri?> = when (i.action) {
             Intent.ACTION_SEND ->
-                if (Build.VERSION.SDK_INT >= 33) i.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
-                else i.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)
-            Intent.ACTION_VIEW -> i.data
+                listOf(
+                    if (Build.VERSION.SDK_INT >= 33) i.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+                    else i.getParcelableExtra<Uri>(Intent.EXTRA_STREAM),
+                )
+            Intent.ACTION_SEND_MULTIPLE ->
+                if (Build.VERSION.SDK_INT >= 33) i.getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri::class.java)
+                else i.getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM)
+            Intent.ACTION_VIEW -> listOf(i.data)
             else -> null
-        } ?: return null
-        if (uri.path?.endsWith(".ritmia", ignoreCase = true) == true) return null
-        return uri
+        } ?: return emptyList()
+        return uris.filterNotNull().filter { it.path?.endsWith(".ritmia", ignoreCase = true) != true }
     }
 
     private fun backupFrom(intent: Intent?): Uri? {
@@ -160,7 +164,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun Root(
-    incomingAudio: androidx.compose.runtime.MutableState<Uri?>,
+    incomingAudio: androidx.compose.runtime.MutableState<List<Uri>>,
     incomingBackup: androidx.compose.runtime.MutableState<Uri?>,
 ) {
     val prefs = RitmiaApp.prefs
@@ -232,25 +236,38 @@ private fun Root(
         playOrPrepare(req)
     }
 
-    // Canción entrante (compartir/abrir con): se importa y se abre su preparación.
+    // Canciones entrantes (compartir/abrir con): se importan y se abre la preparación de la última.
     LaunchedEffect(incomingAudio.value) {
-        val uri = incomingAudio.value ?: return@LaunchedEffect
-        incomingAudio.value = null
+        val uris = incomingAudio.value
+        if (uris.isEmpty()) return@LaunchedEffect
+        incomingAudio.value = emptyList()
         scope.launch {
-            try {
-                val song = store.importUri(uri)
-                NoticeBus.show("Canción importada", "Song imported")
-                selectedSongId = song.id
+            var imported: SongItem? = null
+            var okCount = 0
+            var failMsg: String? = null
+            for (uri in uris) {
+                try {
+                    imported = store.importUri(uri)
+                    okCount++
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    failMsg = if (e.message == "toolong")
+                        if (prefs.lang == 2) "The song is longer than 10 minutes" else "La canción supera los 10 minutos"
+                    else if (prefs.lang == 2) "The song could not be imported" else "No se pudo importar la canción"
+                }
+            }
+            if (imported != null) {
+                if (okCount > 1) {
+                    NoticeBus.show("$okCount canciones importadas", "$okCount songs imported")
+                } else {
+                    NoticeBus.show("Canción importada", "Song imported")
+                }
+                selectedSongId = imported.id
                 pendingPlay = null
                 screen = Screen.Prepare
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                val msg = if (e.message == "toolong")
-                    if (prefs.lang == 2) "The song is longer than 10 minutes" else "La canción supera los 10 minutos"
-                else if (prefs.lang == 2) "The song could not be imported" else "No se pudo importar la canción"
-                NoticeBus.show(msg, msg, ok = false, toast = true)
             }
+            failMsg?.let { NoticeBus.show(it, it, ok = false, toast = true) }
         }
     }
     // Copia entrante: se abre Ajustes, que muestra su diálogo de importación.
