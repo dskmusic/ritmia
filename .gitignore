@@ -73,20 +73,6 @@ gradle/wrapper/*
 !gradle/wrapper/gradle-wrapper.properties
 !gradle/libs.versions.toml
 
-# --- Canciones incluidas en assets (van en el APK, no en el repo) -------------------
-/app/src/main/assets/default_songs/*.mp3
-/app/src/main/assets/default_songs/*.ogg
-/app/src/main/assets/default_songs/*.oga
-/app/src/main/assets/default_songs/*.m4a
-/app/src/main/assets/default_songs/*.aac
-/app/src/main/assets/default_songs/*.wav
-/app/src/main/assets/default_songs/*.flac
-/app/src/main/assets/default_songs/*.opus
-/app/src/main/assets/default_songs/*.wma
-/app/src/main/assets/default_songs/*.aiff
-/app/src/main/assets/default_songs/*.aif
-/app/src/main/assets/menu.mp3
-
 # --- Sistema operativo y editores ---------------------------------------------------
 .DS_Store
 Thumbs.db

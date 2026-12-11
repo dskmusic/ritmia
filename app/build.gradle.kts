@@ -6,7 +6,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-// Versión: version.properties (versionName=1.0.0). Se puede forzar con -PversionName=1.0.1 (la Action lo hace).
+// Versión: version.properties (versionName=1.0.1). Se puede forzar con -PversionName=1.0.2 (la Action lo hace).
 // versionCode sale del número (1.2.8 -> 10208): crece siempre que la versión crece.
 val versionProps = Properties().apply {
     val f = rootProject.file("version.properties")
