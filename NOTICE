@@ -1,0 +1,20 @@
+Ritmia by DSK
+=============
+
+Copyright © DSK (dskmusicapps@gmail.com). Licensed under the Apache License, Version 2.0.
+
+Third-party components
+----------------------
+- AndroidX (Core, Activity, Lifecycle) — Apache License 2.0
+- Jetpack Compose, Compose Material 3 and material-icons-extended — Apache License 2.0
+- Kotlin and kotlinx-coroutines — Apache License 2.0
+- kotlinx.serialization — Apache License 2.0
+
+Own code
+--------
+The audio decoder, FFT/onset analysis and player code were adapted from DSK's own
+apps (Audia, Eliminai and Storia), also under the Apache License 2.0.
+
+No AI models are used. All scenery is drawn in code. Songs bundled in
+`assets/default_songs/` are the responsibility of whoever adds them to a
+build (own, public-domain or properly licensed music only).

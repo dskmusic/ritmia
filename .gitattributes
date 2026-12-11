@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ritmia binary
+*.mp3 -text
+*.ogg -text
+*.oga -text
+*.m4a -text
+*.aac -text
+*.wav -text
+*.flac -text
+*.opus -text
+*.wma -text
+*.aiff -text
+*.aif -text
