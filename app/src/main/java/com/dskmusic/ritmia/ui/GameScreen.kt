@@ -1047,12 +1047,6 @@ fun GameScreen(
                 val duckScale = if (ducking) 0.72f else 1f
                 val tilt = ((lane.toFloat() - laneAnim) * 16f).coerceIn(-16f, 16f)
                 var avatarC = Offset(lx, geom.laneBottom[1].y - avatarR * 0.55f + jumpOff)
-                // Sombra/marcador de carril en el suelo (se queda aunque saltes)
-                drawOval(
-                    Color.Black.copy(alpha = 0.35f),
-                    Offset(lx - avatarR * 1.15f, geom.laneBottom[1].y - avatarR * 0.30f),
-                    Size(avatarR * 2.3f, avatarR * 0.60f),
-                )
                 // Al final, la nave va al portal en un solo movimiento continuo: mientras se
                 // centra (yendo hacia el centro) también avanza hacia arriba, sin pararse en
                 // el centro; al final queda la diagonal suave y se encoge hasta perderse dentro
@@ -1068,12 +1062,20 @@ fun GameScreen(
                     avatarC = lerpOffset(lerpOffset(avatarC, centerLow, ae), geom.vanish, be)
                     portalScale = 1f - be
                 }
+                // Sombra/marcador en el suelo: sigue a la nave y se desvanece al irse al portal.
+                if (portalScale > 0.01f) {
+                    drawOval(
+                        Color.Black.copy(alpha = 0.35f * portalScale),
+                        Offset(avatarC.x - avatarR * 1.15f * portalScale, geom.laneBottom[1].y - avatarR * 0.30f),
+                        Size(avatarR * 2.3f * portalScale, avatarR * 0.60f),
+                    )
+                }
                 val sinceMiss = t - lastMissAt
                 val hitSlow = if (sinceMiss in 0f..0.6f) 1f - sinceMiss / 0.6f else 0f
                 val speedBoost = songFrac * (1f - hitSlow * 0.8f)
                 val shipStyle = ShipStyle(prefs.shipModel, prefs.shipWings, prefs.shipTrail, prefs.shipCanopy)
                 val shipColor = if (!prefs.shipColorAuto) Color(prefs.shipColor) else dynAccent
-                if (prefs.ghostLane) {
+                if (prefs.ghostLane && !ending) {
                     ghostSampleAt(t)?.let { gs ->
                         val gx = geom.laneBottom[0].x + (geom.laneBottom[2].x - geom.laneBottom[0].x) * (gs.lane / 2f)
                         val gy = geom.laneBottom[1].y - avatarR * 0.55f - gs.jump * 56.dp.toPx()

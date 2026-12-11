@@ -15,7 +15,10 @@ import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.filled.Album
+import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
@@ -51,8 +54,8 @@ fun HelpScreen(onBack: () -> Unit, onTutorial: () -> Unit = {}) {
             HelpSection(
                 Icons.Default.PlayArrow,
                 "Viaje zen: moverte sin parar", "Zen trip: keep moving",
-                "Desliza a izquierda o derecha para cambiar de carril (hay tres), hacia arriba para saltar una barrera baja y hacia abajo para pasar bajo una alta. Recoge los orbes de tu carril y esquiva los muros en su beat. Esquivar justo a tiempo suma un bonus «por los pelos». Encontrarás escudos dorados que absorben un golpe si llevas la energía activada.",
-                "Swipe left or right to change lane (there are three), up to jump a low barrier and down to duck under a high one. Collect the orbs in your lane and dodge walls on their beat. Dodging at the last moment earns a close-call bonus. Golden shields absorb one hit when energy mode is on.",
+                "Desliza a izquierda o derecha para cambiar de carril (hay tres), hacia arriba para saltar una barrera baja y hacia abajo para pasar bajo una alta. Recoge los orbes de tu carril y esquiva los muros en su beat. Esquivar justo a tiempo suma un bonus «por los pelos». Encontrarás escudos dorados que absorben un golpe si llevas la energía activada. Si chocas contra un muro, la pantalla vibra como un golpe (y el móvil también si lo tienes activado en Ajustes).",
+                "Swipe left or right to change lane (there are three), up to jump a low barrier and down to duck under a high one. Collect the orbs in your lane and dodge walls on their beat. Dodging at the last moment earns a close-call bonus. Golden shields absorb one hit when energy mode is on. If you hit a wall, the screen shakes like an impact (and your phone vibrates too if you have it enabled in Settings).",
             ),
             HelpSection(
                 Icons.Default.Star,
@@ -61,28 +64,40 @@ fun HelpScreen(onBack: () -> Unit, onTutorial: () -> Unit = {}) {
                 "Everything is judged to the rhythm of the music. If you collect an orb, jump, duck or dodge exactly on the beat, it counts as perfect. A little early or late counts as good: it still scores, but your accuracy weighs it a bit less, and that mix decides your final grade (from 0 to 10: 9 and 10 outstanding, 7 and 8 good, 6 fair and 5 pass). Chaining hits in a row multiplies your points, and the star doubles them. Missing breaks your chain. The shield saves you from one hit, the ghost lets you pass through walls without breaking your chain, and the magnet, star and slow-mo are temporary helpers: top right you can see which ones you have and how much time is left. A tip for the curious: hold the pause button for two seconds during a run and you will see the record celebration on the results screen, without saving anything.",
             ),
             HelpSection(
+                Icons.Default.Album,
+                "El portal final y la puntuación", "The final portal and results",
+                "En los últimos 6 segundos se abre un portal con tu carátula como vinilo. Quedas bloqueado: no te mueves, no recoges nada y ninguna nota te afecta mientras la nave se centra, avanza y se pierde dentro del disco; los obstáculos que venían se desvanecen para despejar la salida, y la sombra de la nave y el carril fantasma desaparecen con ella. En la puntuación, el círculo gira con tu carátula y sigue sonando la música de la partida: si jugaste un recorte corto, la música sigue por el resto de la canción y solo reinicia al llegar al final de verdad; al salir de la puntuación vuelve la música de menú. Con Compartir envías la tarjeta del resultado con el diálogo del sistema y con Guardar la guardas en tu galería. Desde la puntuación puedes repetir (conserva tus opciones), pasar a la siguiente canción o volver a preparar la misma.",
+                "In the last 6 seconds a portal opens with your cover as a vinyl record. You are locked in: you cannot move, collect nothing and no note affects you while the ship centers itself, advances and gets lost inside the disc; incoming obstacles fade away to clear the exit, and the ship's shadow and the ghost lane disappear with it. On the results screen, the circle spins with your cover and the match music keeps playing: if you played a short trim, the music continues through the rest of the song and only restarts at the real end; leaving results brings back the menu music. Share sends the result card through the system dialog and Save stores it in your gallery. From results you can repeat (keeping your options), jump to the next song or re-prepare the same one.",
+            ),
+            HelpSection(
                 Icons.Default.Layers,
                 "Escenarios", "Scenery",
                 "Hay seis escenarios: Retro, Espacio, Neón, Hyper, Nebulosa y Skyline. Puedes fijar uno por canción en la pantalla de preparación o dejar uno por defecto en Ajustes.",
                 "There are six scenes: Retro, Space, Neon, Hyper, Nebula and Skyline. You can pin one per song on the prepare screen or set a default one in Settings.",
             ),
             HelpSection(
-                Icons.Default.MusicNote,
+                Icons.Default.List,
                 "Tus canciones y sus títulos", "Your songs and their titles",
-                "Importa canciones con el botón +. El título se lee de la etiqueta ID3 si la canción lo trae; si no, sale del nombre del archivo sin la extensión y sin caracteres raros (también quita el «01 -» inicial). Las canciones que vienen en la app viven en assets/default_songs: el README de esa carpeta explica cómo añadir las tuyas.",
-                "Import songs with the + button. The title is read from the ID3 tag when present; otherwise it comes from the file name without the extension and odd characters (the leading “01 -” is removed too). Songs bundled with the app live in assets/default_songs: the README there explains how to add your own.",
+                "Importa canciones con el botón +. El título se lee de la etiqueta ID3 si la canción lo trae; si no, sale del nombre del archivo sin la extensión y sin caracteres raros (también quita el «01 -» inicial). La app ya trae canciones incluidas listas para jugar, y las tuyas se analizan en tu móvil sin salir de él. En la biblioteca puedes buscar, filtrar por favoritas o incluidas, y marcar favoritas y carpetas.",
+                "Import songs with the + button. The title is read from the ID3 tag when present; otherwise it comes from the file name without the extension and odd characters (the leading “01 -” is removed too). The app ships with included songs ready to play, and yours are analyzed on your phone without ever leaving it. In the library you can search, filter by favorites or included songs, and set favorites and folders.",
+            ),
+            HelpSection(
+                Icons.Default.Tune,
+                "Duración, empezar en el drop y carril fantasma", "Length, start at the drop and ghost lane",
+                "En la preparación eliges la duración de la partida: completa, 0:30, 1:00 o 1:30. Tu duración por defecto se guarda en Ajustes y se puede cambiar en cada preparación. Empezar en el drop arranca la partida 2 segundos antes del primer momento destacado de la canción, saltando la intro. El carril fantasma dibuja tu mejor pasada como una sombra blanca semitransparente y fina para que compitas contra ti misma: se guarda al batir tu marca en esa canción (o en tu primera partida completada ahí) y corre contigo saltando y agachándose como lo hiciste. Ambas opciones se guardan, valen también al repetir desde la puntuación y vienen apagadas por defecto.",
+                "On the prepare screen you choose the match length: full song, 0:30, 1:00 or 1:30. Your default length is kept in Settings and can be changed on each prepare screen. Start at the drop begins the match 2 seconds before the song's first highlight, skipping the intro. The ghost lane draws your best run as a thin, semi-transparent white shadow so you race yourself: it is saved when you beat your best on that song (or on your first completed run there) and runs with you, jumping and ducking as you did. Both options are saved, also apply when repeating from results, and are off by default.",
+            ),
+            HelpSection(
+                Icons.Default.MusicNote,
+                "Kits de sonido", "Sound kits",
+                "Elige kit en la preparación o en Ajustes: hay 7 kits sintetizados y el mute, que silencia la partida. Tocar un kit lo selecciona y suena una demo corta; mantenerlo pulsado un segundo abre la vista previa con todos sus sonidos, con la misma duración para todos. Si dejas tus MP3 en la carpeta de kits que indica Ajustes, aparece el kit MP3: suena tus archivos y rellena lo que falte con el kit Clásico. Tu elección se recuerda para la siguiente vez.",
+                "Pick a kit on the prepare screen or in Settings: there are 7 synthesized kits plus mute, which silences the match. Tapping a kit selects it and plays a short demo; holding it for a second opens the preview with all its sounds, all at the same length. If you put your MP3s in the kits folder shown in Settings, the MP3 kit appears: it plays your files and fills any gaps with the Classic kit. Your choice is remembered next time.",
             ),
             HelpSection(
                 Icons.Default.Refresh,
                 "Analizar y corregir los beats", "Analyze and fix the beats",
                 "Al preparar una canción por primera vez se detectan tempo y beats (los primeros dos compases quedan libres de notas). Si el BPM sale a la mitad o al doble, usa ÷2 o ×2. El desplazamiento mueve toda la rejilla en milisegundos y la sensibilidad ajusta cuántos golpes generan elementos. Puedes reanalizar cuando quieras.",
                 "The first time you prepare a song, tempo and beats are detected (the first two bars stay note-free). If the BPM comes out at half or double speed, use ÷2 or ×2. The shift moves the whole grid in milliseconds and sensitivity tunes how many hits spawn elements. You can re-analyze anytime.",
-            ),
-            HelpSection(
-                Icons.Default.List,
-                "Playlist: una canción tras otra", "Playlist: one song after another",
-                "Reproduce toda la biblioteca, solo tus favoritas o una selección (pulsación larga). Al terminar una canción empieza la siguiente tras una transición breve; en Resultados verás la cuenta atrás y puedes cortarla. En pausa tienes siguiente y anterior. Cada canción guarda su marca por separado.",
-                "Play the whole library, only your favorites or a selection (long press). When a song ends, the next one starts after a short transition; on the results screen you will see the countdown and can skip it. Pause offers next and previous. Each song keeps its own best score.",
             ),
             HelpSection(
                 Icons.Default.Settings,
@@ -95,6 +110,12 @@ fun HelpScreen(onBack: () -> Unit, onTutorial: () -> Unit = {}) {
                 "Privacidad y copia de seguridad", "Privacy and backup",
                 "Ritmia no usa red ni cuentas: todo ocurre en el dispositivo y las canciones no salen de él. La copia .ritmia reúne ajustes, biblioteca, favoritos, marcas y canciones importadas en un solo archivo, sin cifrar; guárdala en un sitio seguro. Las canciones incluidas no se copian porque ya van dentro de la app.",
                 "Ritmia uses no network and no accounts: everything happens on-device and your songs never leave it. The .ritmia backup gathers settings, library, favorites, best scores and imported songs in one unencrypted file; keep it somewhere safe. Bundled songs are not copied because they already ship inside the app.",
+            ),
+            HelpSection(
+                Icons.Default.EmojiEvents,
+                "Logros", "Achievements",
+                "Desde Inicio, Logros muestra 24 retos locales, sin cuentas: notas de 8, 9 y 10, combos largos, perfectas totales, partidas sin fallos, los seis escenarios, marcas en muchas canciones y lluvia de puntos. Algunos salen de tus marcas ya guardadas y otros se suman cada vez que terminas una partida.",
+                "From Home, Achievements shows 24 local challenges, no accounts needed: grades of 8, 9 and 10, long combos, total perfects, flawless runs, all six scenes, bests on many songs and a rain of points. Some come from your saved bests and others add up every time you finish a match.",
             ),
         )
     }
